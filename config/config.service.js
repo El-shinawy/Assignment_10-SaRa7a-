@@ -1,0 +1,15 @@
+import { resolve } from "node:path";
+import dotenv from "dotenv";
+
+const envPath = {
+    devolpment: `.env.dev`,
+    production: `.env.prod`,
+};
+
+dotenv.config({ path: resolve(`./config/${envPath.devolpment}`) });
+
+
+export const PORT = process.env.PORT || 5000;
+export const DB_URI = process.env.DB_URI ;
+export const SALT = parseInt(process.env.SALT) ;
+export const ENCRYPTION_SECRET = process.env.ENCRYPTION_SECRET_KEY ;
